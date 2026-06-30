@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "timeseries-forecasting"
+version = "0.1.0"
+description = "Time-series demand forecasting done right: classical + ML models backtested with temporal cross-validation (MASE/sMAPE), leakage-safe feature engineering, and a benchmark gate. Runs fully offline."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Taha Siddiqui", email = "work.tahasiddiqui@gmail.com" }]
+keywords = [
+  "time-series", "forecasting", "sktime", "machine-learning", "scikit-learn",
+  "backtesting", "temporal-cross-validation", "mase", "feature-engineering",
+  "exponential-smoothing", "benchmark", "python",
+]
+classifiers = [
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = [
+  "sktime>=0.30",
+  "scikit-learn>=1.4",
+  "statsmodels>=0.14",
+  "pandas>=2.0",
+  "numpy>=1.26",
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "pytest>=8.2", "pre-commit>=3.7"]
+
+[project.scripts]
+ts-forecast = "ts_forecasting.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tahasiddiquii/timeseries-forecasting"
+Source = "https://github.com/tahasiddiquii/timeseries-forecasting"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ts_forecasting"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4"]
+ignore = ["E501", "B008", "UP042"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+addopts = "-q"
+testpaths = ["tests"]

@@ -1,0 +1,10 @@
+services:
+  benchmark:
+    build: .
+    image: timeseries-forecasting:latest
+    command: ["benchmark"]
+
+  demo:
+    build: .
+    image: timeseries-forecasting:latest
+    command: ["demo"]
